@@ -1,0 +1,28 @@
+# Base abstractions for the LangChain ecosystem
+langchain-core>=1.4.7
+
+# Google GenAI integration package for LangChain (Gemini 1.5/2.5 models)
+langchain-google-genai>=4.2.5
+
+# Handles reading your local environment variables from the .env file
+ python-dotenv>=1.0.1
+# Base abstractions for the LangChain ecosystem
+langchain-core>=1.4.7
+
+# Google GenAI integration package for LangChain (Gemini models)
+langchain-google-genai>=4.2.5
+
+# OpenAI integration package for LangChain (GPT models)
+langchain-openai>=0.1.0
+
+# Mistral AI integration package for LangChain (Mistral Large/Small models)
+langchain-mistralai>=0.1.0
+
+# Groq integration package for LangChain (Ultra-fast Llama 3 models)
+langchain-groq>=0.1.0
+
+# Hugging Face integration package for LangChain (Free serverless testing)
+langchain-huggingface>=0.1.0
+
+# Handles reading your local environment variables from the .env file
+python-dotenv>=1.0.1

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booleans</title>
+</head>
+<body>
+    <script>
+        console.log(3<5);
+        console.log(5=='5.00');//double equal converts the data type
+        console.log(5===5.0);
+        //comparison operators have lower priority than mathematical operators
+        console.log(3.5-5);
+        if(true){
+            console.log('hello');
+        }
+        else{
+            console.log('else');
+        }
+        const age=30
+        if(age>=18){
+            console.log('You can Drive');
+        }
+        else if(age>=17){
+            console.log('Almost There');
+        }
+        else{
+            console.log('You can not Drive');
+        }
+        false,0,NaN,undefined,null,''  // are falsy values -->
+        //Ternary opreator
+        const result=0?'truth':'false';
+        console.log(result);
+        //basically an if else statemnet in a single line
+        
+
+        false&&console.log('hello');
+        const message=5&&'hello';
+        console.log(message);//an if statement Gurad operator
+
+        //Default operator
+        const currency='eur'||'usd';
+        console.log(currency)
+        const currecy=undefined||'usd';
+        console.log(currecy)
+    </script>
+</body>
+</html>

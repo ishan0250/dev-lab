@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Objects</title>
+</head>
+<body>
+    <script>
+        // const freelancer={
+        //     name:'Ishansh',
+        //     expectedRateperhour:'40.00 usd'
+        // };
+        // console.log(freelancer); //prints object similar to dictioniary in pyhton
+        // console.log(freelancer.name);// Ishansh
+        // console.log(freelancer.expectedRateperhour);//40.00 usd
+        // freelancer.expectedRateperhour='50.00 usd';//upadates the property
+        // console.log(freelancer.expectedRateperhour); // 50.00
+        // // addding mew property and its value
+        // freelancer.experience='4 months';
+        
+        // console.log(freelancer);
+        // // deleting a property
+        // delete freelancer.experience;
+
+        // console.log(freelancer);
+        const product2={
+            name:'Ishansh',
+            'delivery-date':'24 oct',
+            rating: {
+                stars:4.5,
+                count: 87
+            },
+            f: function function1(){
+                console.log("Hello World!")
+            } 
+            // functions inside an object are called methods
+        };
+        console.log(product2);
+        console.log(product2.name);
+        console.log(product2['name']);// all three will return same
+        console.log(product2['deliveryTime']);// undefined beacuse no such property exists
+        product2['deliveryTime']=`${24} hours`;
+
+        console.log(product2);
+        // Bracket notation for those properties that don't work with dot notation other wise use dot notation by default
+        console.log(product2['delivery-date']);
+        //here deliery-date is not a valid identifier so we kept it close in string which we can definitely avoid and we can also use btracket notation for variable , calculation which eturns a lvalue
+
+        // so using dot notation is sign convention
+        //nested object
+
+        console.log(product2.rating.stars);
+        // Function inside the object
+        product2.f();
+        console.log(typeof console.log);
+
+        //JSON -object : It has a simple syntax like js but has less features , it doesn't suppprt functions as properties but is universal
+        // We use json
+        // When we send data between computers andd when to store the data
+        // JSON stores each element of the code in the form od strings that too in double quotes
+        // Built-in Json object
+        // converting JS object into JSON 
+        console.log( JSON.stringify(product2));
+
+        // JSON TO JS OBJECT
+        const jsonString= JSON.stringify(product2);
+        console.log(JSON.parse(jsonString));
+
+
+
+        // Local storage is used to save values more permannently ,
+        // varibles are temporary they only exist on currrent page, if we refresh the page or close the page all the variables are gone 
+
+
+        localStorage.setItem('message','Arsenal Will WIN');
+        // local-storage only supports string 
+        localStorage.setItem('stars',JSON.stringify(product2.rating.stars));
+        console.log(localStorage.getItem('stars'));
+        // this will give output as string 
+        console.log(JSON.parse(localStorage.getItem('stars')));
+    </script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper scissors</title>
+    <!-- 
+      WHY WE PASS ARGUMENTS INTO FUNCTIONS:
+      Instead of writing 15 lines of duplicate logic inside every single button 
+      (like in Version 1), each button just shouts ONE command:
+      "Run playGame with my chosen move!"
+    -->
+</head>
+<body>
+    <button title="Choose Rock" onclick="{
+    const playerMove='rock';
+    playGame(playerMove);
+    }">Rock</button>
+    <button title="Choose Paper" onclick="{
+    const playerMove='paper';
+    playGame(playerMove);
+    }">Paper</button>
+    <button title="Choose Scissors" onclick="{
+    const playerMove='scissors';
+    playGame(playerMove);
+    }">Scissors</button>
+    <button onclick="
+    score.wins=0;
+    score.losses=0;
+    score.ties=0;
+    alert('Score reset to zero.');"> Reset Score</button>
+    <script>
+        /*
+          =============================================================
+          1. WHY USE AN OBJECT HERE INSTEAD OF CONVENTIONAL VARIABLES?
+          =============================================================
+          WITHOUT an object, you have separate variables floating around:
+              let wins = 0;
+              let losses = 0;
+              let ties = 0;
+
+          WITH an object, we bundle related values into one container:
+              const score = { wins: 0, losses: 0, ties: 0 };
+
+          WHY IT IMPROVES OUR CODE:
+          - Keeps things organized: 'wins', 'losses', and 'ties' all belong to 
+            the same concept (the game score). Bundling them prevents your code 
+            from cluttering the global scope with dozens of loose variables.
+          - Super easy to pass around: If a function needs the score, you pass 
+            one item (`score`) instead of three arguments (`wins, losses, ties`).
+          - Easy to reset or save: In upcoming lessons, you will learn 
+            `localStorage.setItem('score', JSON.stringify(score))`. Saving 
+            one object takes 1 line; saving 10 individual variables takes 10 lines.
+
+          WHEN TO USE OBJECTS VS CONVENTIONAL VARIABLES:
+          - Use a normal variable (`let` / `const`): When a value stands 
+            completely alone (e.g., `let computerMove = '';` or `let result = '';`).
+          - Use an Object: Whenever values belong together as parts of one 
+            entity (e.g., a user profile with name, email, age; or a game score 
+            with wins, losses, ties).
+        */
+        // const score={
+        //     wins:0,
+        //     losses:0,
+        //     ties:0
+        // };
+        /*
+          =============================================================
+          2. WHY USE FUNCTIONS?
+          =============================================================
+          Look at your Version 1 vs Version 2:
+          - In Version 1: You copy-pasted `pickComputerMove()` code and 
+            the win/lose `if-else` blocks inside ALL THREE buttons. If you 
+            wanted to change the message, you had to edit 3 different places!
+          - In Version 2: You defined `playGame()` and `pickComputerMove()` ONCE.
+          
+          Main benefits of functions:
+          1. Reusability: Write logic once, run it as many times as you want.
+          2. Readability: Your buttons stay short and clean.
+          3. Isolation (Scope): Variables created inside a function (like 
+             `randomNumber`) do their job and disappear, keeping your program tidy.
+        */
+        console.log(JSON.parse(localStorage.getItem('score')));  
+        const score=JSON.parse(localStorage.getItem('score'))    
+        function pickComputerMove(){
+            let computerMove=''
+            const randomNumber=Math.random();
+            if(randomNumber>=0 && randomNumber<1/3){
+                computerMove='rock';
+            }
+            else if(randomNumber>=1/3 && randomNumber<2/3){
+                computerMove='paper';
+            }
+            else{
+                computerMove='scissors';
+            }
+            return computerMove;
+        }
+        function playGame(playerMove){
+            let result='';
+            const computerMove=pickComputerMove();
+            if(playerMove==='rock'){
+                if(computerMove==='paper'){
+                    result='You Lose';
+                   
+                }
+                else if(computerMove==='scissors'){
+                    result='YOU WIN';
+                   
+                }
+                else{
+                    result='GAME TIED';
+                  
+                }
+            }
+            if(playerMove==='paper'){
+                if(computerMove==='scissors'){
+                    result='You Lose';
+                   
+                }
+                else if(computerMove==='rock'){
+                    result='YOU WIN';
+                }  
+                else{
+                    result='GAME TIED';
+                    
+                }
+            }
+            if(playerMove==='scissors'){
+                if(computerMove==='rock'){
+                    result='You Lose';
+                    
+                }
+                else if(computerMove==='paper'){
+                    result='YOU WIN';
+                    wins+=1;
+                }
+                else{
+                    result='GAME TIED';
+                    
+                }
+            }
+            if(result==='YOU WIN'){
+                score.wins+=1;
+            }
+            else if(result==='YOU LOSE'){
+                score.losses+=1;
+            }
+            else if(result==='GAME TIED'){
+                score.ties+=1;
+            }
+
+            // When we play a few games the score gets reset after we refresh the page , so we should store the score in the local storage 
+
+            localStorage.setItem('score',JSON.stringify(score));
+
+
+
+            alert(`You picked ${playerMove},Computer picked ${computerMove},${result}
+            
+            Wins: ${score.wins}, Losses: ${score.losses}, Ties: ${score.ties}`);
+
+        }
+    </script>
+</body>
+</html>  
