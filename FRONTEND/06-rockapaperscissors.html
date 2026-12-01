@@ -31,12 +31,17 @@
     score.wins=0;
     score.losses=0;
     score.ties=0;
-    alert('Score reset to zero.');"> Reset Score</button>
+    alert('Score reset to zero.');
+    localStorage.removeItem('score');
+    // Now if we refresh and try to play the game it will give us an error becuase when we are playing we are accessing a NULL value so accessing a null value willgive us an error so.
+    // We have to give it a default value
+    "> Reset Score</button>
+
     <!-- Here we also have to remove the score from local storage  -->
     <script>
         /*
           =============================================================
-          1. WHY USE AN OBJECT HERE INSTEAD OF CONVENTIONAL VARIABLES?
+1. WHY USE AN OBJECT HERE INSTEAD OF CONVENTIONAL VARIABLES?
           =============================================================
           WITHOUT an object, you have separate variables floating around:
               let wins = 0;
@@ -47,19 +52,19 @@
               const score = { wins: 0, losses: 0, ties: 0 };
 
           WHY IT IMPROVES OUR CODE:
-          - Keeps things organized: 'wins', 'losses', and 'ties' all belong to 
+- Keeps things organized: 'wins', 'losses', and 'ties' all belong to 
             the same concept (the game score). Bundling them prevents your code 
             from cluttering the global scope with dozens of loose variables.
-          - Super easy to pass around: If a function needs the score, you pass 
+- Super easy to pass around: If a function needs the score, you pass 
             one item (`score`) instead of three arguments (`wins, losses, ties`).
-          - Easy to reset or save: In upcoming lessons, you will learn 
+- Easy to reset or save: In upcoming lessons, you will learn 
             `localStorage.setItem('score', JSON.stringify(score))`. Saving 
             one object takes 1 line; saving 10 individual variables takes 10 lines.
 
           WHEN TO USE OBJECTS VS CONVENTIONAL VARIABLES:
-          - Use a normal variable (`let` / `const`): When a value stands 
+- Use a normal variable (`let` / `const`): When a value stands 
             completely alone (e.g., `let computerMove = '';` or `let result = '';`).
-          - Use an Object: Whenever values belong together as parts of one 
+- Use an Object: Whenever values belong together as parts of one 
             entity (e.g., a user profile with name, email, age; or a game score 
             with wins, losses, ties).
         */
@@ -70,22 +75,51 @@
         // };
         /*
           =============================================================
-          2. WHY USE FUNCTIONS?
+2. WHY USE FUNCTIONS?
           =============================================================
           Look at your Version 1 vs Version 2:
-          - In Version 1: You copy-pasted `pickComputerMove()` code and 
+- In Version 1: You copy-pasted `pickComputerMove()` code and 
             the win/lose `if-else` blocks inside ALL THREE buttons. If you 
             wanted to change the message, you had to edit 3 different places!
-          - In Version 2: You defined `playGame()` and `pickComputerMove()` ONCE.
+- In Version 2: You defined `playGame()` and `pickComputerMove()` ONCE.
           
           Main benefits of functions:
-          1. Reusability: Write logic once, run it as many times as you want.
-          2. Readability: Your buttons stay short and clean.
-          3. Isolation (Scope): Variables created inside a function (like 
+1. Reusability: Write logic once, run it as many times as you want.
+2. Readability: Your buttons stay short and clean.
+3. Isolation (Scope): Variables created inside a function (like 
              `randomNumber`) do their job and disappear, keeping your program tidy.
         */
         console.log(JSON.parse(localStorage.getItem('score')));  
-        const score=JSON.parse(localStorage.getItem('score'))    
+        
+        // giving the deafult value to score
+        let score=JSON.parse(localStorage.getItem('score')) || {
+            wins:0,
+            losses:0,
+            ties:0
+        }
+ // Uisng default operator if the left side is truthy we use the value at left and if its is falsy then we use the value on the right
+        /*if(score===null){
+            score={
+                wins:0,
+                losses:0,
+                ties:0
+            }
+        }// OR
+        if(!score){
+            score={
+                wins:0,
+                losses:0,
+                ties:0
+            }
+        } // OR
+        if(score===null){
+            score={
+                wins:0,
+                losses:0,
+                ties:0
+            }
+        }
+        */
         function pickComputerMove(){
             let computerMove=''
             const randomNumber=Math.random();
@@ -105,7 +139,7 @@
             const computerMove=pickComputerMove();
             if(playerMove==='rock'){
                 if(computerMove==='paper'){
-                    result='You Lose';
+                    result='YOU LOSE';
                    
                 }
                 else if(computerMove==='scissors'){
@@ -119,7 +153,7 @@
             }
             if(playerMove==='paper'){
                 if(computerMove==='scissors'){
-                    result='You Lose';
+                    result='YOU LOSE';
                    
                 }
                 else if(computerMove==='rock'){
@@ -132,12 +166,11 @@
             }
             if(playerMove==='scissors'){
                 if(computerMove==='rock'){
-                    result='You Lose';
+                    result='YOU LOSE';
                     
                 }
                 else if(computerMove==='paper'){
                     result='YOU WIN';
-                    wins+=1;
                 }
                 else{
                     result='GAME TIED';
@@ -167,4 +200,4 @@
         }
     </script>
 </body>
-</html>  
+</html>
