@@ -16,7 +16,7 @@
         // console.log(freelancer.expectedRateperhour);//40.00 usd
         // freelancer.expectedRateperhour='50.00 usd';//upadates the property
         // console.log(freelancer.expectedRateperhour); // 50.00
-        // // addding mew property and its value
+        // // addding new property and its value
         // freelancer.experience='4 months';
         
         // console.log(freelancer);
@@ -26,52 +26,72 @@
         // console.log(freelancer);
         const product2={
             name:'Ishansh',
-            'delivery-date':'24 oct',
+            ['delivery-date'] :'1 day',
+            // or simply we can avoid brackets
+            'delivery-expected':'In two days',
+
+            // We can store any value inside the object and objects also 
+            // Nested object
             rating: {
                 stars:4.5,
                 count: 87
             },
             f: function function1(){
                 console.log("Hello World!")
-            } 
+            }, 
             // functions inside an object are called methods
+            fun: function function2(){
+                console.log("WIN ISHANSH WIN");
+            }
         };
         console.log(product2);
         console.log(product2.name);
-        console.log(product2['name']);// all three will return same
-        console.log(product2['deliveryTime']);// undefined beacuse no such property exists
+        console.log(product2['name']);// return same as dot notation
+        
+        console.log(product2.delivery-date)// it will give us a erference errro because js will think that this dash is a minus sign and will try to do math. So, We have to tuen this into a valid identifier by enclosing it into strings and use the bracket notation to access this.
+        console.log(product2['delivery-date']);// will give undefined beacuse no such property exists
+
         product2['deliveryTime']=`${24} hours`;
 
         console.log(product2);
-        // Bracket notation for those properties that don't work with dot notation other wise use dot notation by default
-        console.log(product2['delivery-date']);
-        //here deliery-date is not a valid identifier so we kept it close in string which we can definitely avoid and we can also use btracket notation for variable , calculation which eturns a lvalue
+        // Bracket notation for those properties that don't work with dot notation other wise use dot notation by default.
+        //here deliery-date is not a valid identifier so we kept it close in string which we can definitely avoid and we can also use bracket notation for variable , calculation which returns a value
 
         // so using dot notation is sign convention
         //nested object
-
         console.log(product2.rating.stars);
         // Function inside the object
         product2.f();
-        console.log(typeof console.log);
+        product2.fun();
 
-        //JSON -object : It has a simple syntax like js but has less features , it doesn't suppprt functions as properties but is universal
+        // Console is a object provided by the js and log is afuntion we use
+        console.log(typeof console.log);// function
+
+
+
+        //------------JSON BUILT-IN OBJECT-----------------
+        //JSON -object : It has a simple syntax like js but has less features , it doesn't support functions as properties but is universal
         // We use json
         // When we send data between computers andd when to store the data
-        // JSON stores each element of the code in the form od strings that too in double quotes
+        // JSON stores each element of the code in the form of strings that too in double quotes
         // Built-in Json object
         // converting JS object into JSON 
         console.log( JSON.stringify(product2));
 
         // JSON TO JS OBJECT
+
         const jsonString= JSON.stringify(product2);
         console.log(JSON.parse(jsonString));
 
 
+        //-------------BUILT-IN LOCAL STORAGE--------------
+
 
         // Local storage is used to save values more permannently ,
-        // varibles are temporary they only exist on currrent page, if we refresh the page or close the page all the variables are gone 
+        // varibles are temporary they only exist on currrent page, if we refresh the page or close the page all the variables are gone and score is set to zero
 
+
+        // In order to solve this problem we have to store the varibles in local storage and it doesn't get deletedc when we refresh the page
 
         localStorage.setItem('message','Arsenal Will WIN');
         // local-storage only supports string 
@@ -79,6 +99,7 @@
         console.log(localStorage.getItem('stars'));
         // this will give output as string 
         console.log(JSON.parse(localStorage.getItem('stars')));
+        // Converting back to object value from string using parse
     </script>
 </body>
 </html>

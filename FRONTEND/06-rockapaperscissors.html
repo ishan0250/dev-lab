@@ -1,3 +1,6 @@
+<!--As we are Learning new concepts , we are kind of experimenting with them, so till introduction to objects this code will be here first and after the furtherr improvements will be added in another file-->
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -29,6 +32,7 @@
     score.losses=0;
     score.ties=0;
     alert('Score reset to zero.');"> Reset Score</button>
+    <!-- Here we also have to remove the score from local storage  -->
     <script>
         /*
           =============================================================
@@ -153,7 +157,7 @@
             // When we play a few games the score gets reset after we refresh the page , so we should store the score in the local storage 
 
             localStorage.setItem('score',JSON.stringify(score));
-
+            
 
 
             alert(`You picked ${playerMove},Computer picked ${computerMove},${result}
