@@ -48,23 +48,23 @@
         console.log(product2.name);
         console.log(product2['name']);// return same as dot notation
         
-        console.log(product2.delivery-date)// it will give us a erference errro because js will think that this dash is a minus sign and will try to do math. So, We have to tuen this into a valid identifier by enclosing it into strings and use the bracket notation to access this.
-        console.log(product2['delivery-date']);// will give undefined beacuse no such property exists
+        // console.log(product2.delivery-date)// it will give us a reference error because js will think that this dash is a minus sign and will try to do math. So, We have to turn this into a valid identifier by enclosing it into strings and use the bracket notation to access this.
+        console.log(product2['delivery-date']);// will give '1 day' (if a property doesn't exist, bracket notation returns undefined)
 
         product2['deliveryTime']=`${24} hours`;
 
         console.log(product2);
         // Bracket notation for those properties that don't work with dot notation other wise use dot notation by default.
-        //here deliery-date is not a valid identifier so we kept it close in string which we can definitely avoid and we can also use bracket notation for variable , calculation which returns a value
+        //here delivery-date is not a valid identifier so we kept it close in string which we can definitely avoid and we can also use bracket notation for variable , calculation which returns a value
 
-        // so using dot notation is sign convention
+        // so using dot notation is naming convention
         //nested object
         console.log(product2.rating.stars);
         // Function inside the object
         product2.f();
         product2.fun();
 
-        // Console is a object provided by the js and log is afuntion we use
+        // Console is a object provided by the js and log is a function we use
         console.log(typeof console.log);// function
 
 
@@ -72,8 +72,8 @@
         //------------JSON BUILT-IN OBJECT-----------------
         //JSON -object : It has a simple syntax like js but has less features , it doesn't support functions as properties but is universal
         // We use json
-        // When we send data between computers andd when to store the data
-        // JSON stores each element of the code in the form of strings that too in double quotes
+        // When we send data between computers and when to store the data
+        // JSON keys must always be double-quoted strings, and the entire JSON payload is stored/transmitted as a string (while numbers, booleans, arrays, and null keep their types when parsed back)
         // Built-in Json object
         // converting JS object into JSON 
         console.log( JSON.stringify(product2));
@@ -87,11 +87,11 @@
         //-------------BUILT-IN LOCAL STORAGE--------------
 
 
-        // Local storage is used to save values more permannently ,
-        // varibles are temporary they only exist on currrent page, if we refresh the page or close the page all the variables are gone and score is set to zero
+        // Local storage is used to save values more permanently ,
+        // variables are temporary they only exist on current page, if we refresh the page or close the page all the variables are gone and score is set to zero
 
 
-        // In order to solve this problem we have to store the varibles in local storage and it doesn't get deletedc when we refresh the page
+        // In order to solve this problem we have to store the variables in local storage and it doesn't get deleted when we refresh the page
 
         localStorage.setItem('message','Arsenal Will WIN');
         // local-storage only supports string 
@@ -100,6 +100,73 @@
         // this will give output as string 
         console.log(JSON.parse(localStorage.getItem('stars')));
         // Converting back to object value from string using parse
-    </script>
+
+
+        // Not only objects but other values also have properties and methods
+        console.log('hello'.length)// 5
+        console.log('hello'.toUpperCase()) //HELLO
+
+        // Auto-Boxing--> JS automatically wraps the string into a special object and this object has the properties like length and methods like toUpperCase()
+        // It doesnt work with null and undefined
+
+        // Reference 
+        // the object1 variable got a reference which actually points to this location in computer's memory
+        const object1={
+            message:'hello'
+        };
+        const object2=object1;
+        // it hasnt created the copy of the object1 , it does makes a copy of the reference which makes it faster this is copying by reference
+
+        object1.message='YO';
+        console.log(object1);
+
+        // Even though we are working with const we can change message property because this variable object1 just contains the reference that points to the object it only prevents in changing the reference
+        object1.name='Ishansh';
+        console.log(object1);
+        object1.message = 'YO';      // Allowed: editing a property inside the object
+        object1.name = 'Ishansh';    // Allowed: adding a new property inside the object
+        delete object1.message;      // Allowed: deleting a property inside the object
+
+        // Comparing objects- We are comparing references 
+        const object3={
+            message:'hello'
+        };
+        console.log(object3===object1)// False because they are referencing to different locations in memory
+
+        console.log(object2===object1)// TRUE same location
+
+        // Shortcut for Objects
+        const object4={
+            message:'hello',
+            price:799.0
+        };
+        //const message=object4.message;
+        // If property name and variable name are same
+        const{message,price}=object4;
+        console.log(message);
+        console.log(price);
+        // This is called destructuring
+        const object5={
+            //message:message
+            message
+        };
+        //shorthand property
+        console.log(object5);// { message: 'hello' }
+
+        // shorthand method
+        const object6={
+            message,
+            // method:function funcc(){
+            //     console.log('method');
+            // }
+
+            // shorthand method
+            method(){
+                console.log('method');
+            }
+        };
+        console.log(object6);
+        object6.method();
+   </script>
 </body>
 </html>
