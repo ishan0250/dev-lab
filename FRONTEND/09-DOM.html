@@ -7,12 +7,37 @@
 </head>
 <body>
     <button>Hello</button>
+    <button class="js-button">Second Button</button>
     <script>
-        document.body.innerHTML='hello';// It removes everything on the page (button here ) with hello on screen beacuse when we open the webpage the script element loads first
-        console.log(document.title);
-        document.title='Godd job!';// changes title in the tab
+        console.log(document.querySelector('button'));// lets us get any elemnt from the page and put it inside the javascript and change its innerHTML this allowsonly to change specific parts of the page => <button>Hello</button>  in console
         
-        /**/
+        console.log(document.querySelector('button').innerHTML);//Hello in console 
+
+        document.querySelector('button').innerHTML='Changed';// changing html inside button element
+
+        // Now we have two buttons but document.querySelector will select only first buttton thats we have to add a class atttribute as label
+        
+        // Remember the dot
+        const buttonElement=document.querySelector('.js-button');
+        console.log(buttonElement);
+        /*
+            // HTML loads top-to-bottom, so when the webpage opens, the elements above load first and then the script element runs
+            console.log(document.title);
+            document.title='Good job!';// changes title in the tab
+            
+            console.log(document.body);// will literally get the body html element and put it inside javascript and in console you will literally see the code inside the body element
+            // Document object combines the html and converts it into a js object
+
+            console.log(typeof document.body);
+
+            console.log(document.body.innerHTML);// controls all the html inside the body or any element and in console it will show all the html inside the body element
+            document.body.innerHTML='Changed';
+            // All of the html inside body will be changed you can see in webpage and in elements tab too
+
+            document.body.innerHTML='<button> GOOD JOB! </button>';
+        */
+        
+   
     </script>
 </body>
 </html>
