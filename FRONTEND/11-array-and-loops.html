@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Array and loops</title>
+</head>
+<body>
+    <script>
+        const myArray=[10,20,300,40,'hello',true,[1,2,3],{name:'sucks'}]
+        // in array we can store any value and array itself a value
+        console.log(typeof [1,2])//object - a special type of object
+        console.log(Array.isArray([4,5])); // true
+
+        // Properties and methods
+        console.log(myArray.length);//8
+        myArray.push(100);// adds value at the end
+        console.log(myArray);
+        myArray.splice(0,2);
+        // index we want to remove and number of value wewant to remove
+        console.log(myArray)
+    </script>
+</body>
+</html>
