@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon</title>
+</head>
+<body>
+    <p>Amazon Shipping Calculator</p>
+    <input type="text" placeholder="Cost of Order" class="js-cost-input" onkeydown="
+        console.log(event.key);
+        if (event.key === 'Enter') {
+            calculateTotal();
+        }
+    ">
+    <button onclick="
+        calculateTotal();
+    ">Calculate</button>
+
+    <p class="js-total-cost"></p>
+    <script>
+
+        String(25)// coverts number into string
+        console.log('25'-5);//20-Type Coercion
+        console.log('25'+5)//255 concatenates not agood idea to do maths with string
+        //  Window object represents the browser , documnet and console objects and pop ups are also parts of the window object but we dont have to type this window.
+        window
+        function calculateTotal() {
+            // Grab the <input> DOM element itself (NOT .innerHTML, because <input> doesn't have inner HTML)
+            const inputElement = document.querySelector('.js-cost-input');
+            let cost = Number(inputElement.value);
+
+            if (cost < 40) {
+                cost += 10;
+            }
+            // here 
+            console.log(typeof cost); // number
+            // whenever we get a value from dom here cost it is a string so we have to use a Number function which is built in
+            document.querySelector('.js-total-cost').innerHTML = `$${cost}`;
+
+            // Its done but lets explore some more features
+            // onkeydown, onclick are event listeners
+            // clicks and keydowns are events that user does
+        }
+    </script>
+</body>
+</html>
