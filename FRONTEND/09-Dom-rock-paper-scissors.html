@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper scissors</title>
+</head>
+<body>
+    <!-- 
+      EVENT HANDLING (onclick):
+      Each button passes its specific move as an argument into playGame().
+      This keeps the HTML clean and avoids duplicating game logic across 3 buttons.
+    -->
+    <button title="Choose Rock" onclick="{
+    const playerMove='rock';
+    playGame(playerMove);
+    }">Rock</button>
+    <button title="Choose Paper" onclick="{
+    const playerMove='paper';
+    playGame(playerMove);
+    }">Paper</button>
+    <button title="Choose Scissors" onclick="{
+    const playerMove='scissors';
+    playGame(playerMove);
+    }">Scissors</button>
+
+    <!-- 
+      DOM TARGETING & THE 'js-' NAMING CONVENTION:
+      - We prefix class names with 'js-' (e.g., 'js-result') as a best practice.
+      - Why? It separates classes used for JavaScript logic from classes used for CSS styling.
+        If someone later renames a CSS class to change colors/fonts, the JS won't break.
+      - <p> is a block-level element, meaning each paragraph naturally takes up the full width 
+        and stacks vertically on its own line above the Reset Score button.
+    -->
+    <p class="js-result"></p>
+    <p class="js-moves"></p>
+    <p class="js-score"></p>
+
+    <!-- 
+      STATE VS. UI SYNCHRONIZATION ON RESET:
+      Resetting requires updating TWO layers:
+      1. Data Layer: Reset the 'score' object properties to 0 and delete the saved key from localStorage.
+      2. UI (DOM) Layer: Call updateScoreElement() so the webpage immediately reflects 0-0-0 
+         instead of showing stale numbers until the next move.
+    -->
+    <button onclick="
+    score.wins=0;
+    score.losses=0;
+    score.ties=0;
+    alert('Score reset to zero.');
+    localStorage.removeItem('score');
+    updateScoreElement();
+    document.querySelector('.js-result').innerHTML='';
+    document.querySelector('.js-moves').innerHTML='';
+    "> Reset Score</button>
+    
+    <script>
+        /*
+          =============================================================
+          1. STATE INITIALIZATION & DEFAULT OPERATOR (||)
+          =============================================================
+          - localStorage only stores strings, so JSON.parse() converts the saved string back into a JS object.
+          - If no score exists yet (e.g., first visit or right after clicking Reset), getItem() returns null.
+          - Because null is falsy, the OR (||) operator automatically falls back to the default {0, 0, 0} object.
+        */
+        let score=JSON.parse(localStorage.getItem('score')) || {
+            wins:0,
+            losses:0,
+            ties:0
+        };
+
+        // INITIAL RENDER ON PAGE LOAD:
+        // Runs immediately when the page opens so the user sees their persisted score right away,
+        // rather than a blank screen before their first click.
+        updateScoreElement();
+
+        // document.querySelector('.js-score').innerHTML=`Wins: ${score.wins}, Losses: ${score.losses}, Ties: ${score.ties}`;
+        // paragraph element is a block element so it will take whole line and reset score button will appear below it
+        
+        // the above code is for updating score and show it on screen now it will be used everytime we play the game and it will be good to put into a function
+
+        /*
+          =============================================================
+          2. DOM HELPER FUNCTION (DRY PRINCIPLE: Don't Repeat Yourself)
+          =============================================================
+          - Updating the score on screen is needed in 3 places: on page load, after every round, and on reset.
+          - Wrapping document.querySelector() inside a reusable function prevents code duplication.
+          - document.querySelector('.js-score') grabs the HTML <p> element as a JS object, 
+            and .innerHTML replaces the text inside it.
+        */
+        function updateScoreElement(){
+            document.querySelector('.js-score').innerHTML=`Wins: ${score.wins}, Losses: ${score.losses}, Ties: ${score.ties}`;
+        }
+
+        function pickComputerMove(){
+            let computerMove=''
+            const randomNumber=Math.random();
+            if(randomNumber>=0 && randomNumber<1/3){
+                computerMove='rock';
+            }
+            else if(randomNumber>=1/3 && randomNumber<2/3){
+                computerMove='paper';
+            }
+            else{
+                computerMove='scissors';
+            }
+            return computerMove;
+        }
+        function playGame(playerMove){
+            let result='';
+            const computerMove=pickComputerMove();
+            if(playerMove==='rock'){
+                if(computerMove==='paper'){
+                    result='YOU LOSE';
+                   
+                }
+                else if(computerMove==='scissors'){
+                    result='YOU WIN';
+                   
+                }
+                else{
+                    result='GAME TIED';
+                  
+                }
+            }
+            if(playerMove==='paper'){
+                if(computerMove==='scissors'){
+                    result='YOU LOSE';
+                   
+                }
+                else if(computerMove==='rock'){
+                    result='YOU WIN';
+                }  
+                else{
+                    result='GAME TIED';
+                    
+                }
+            }
+            if(playerMove==='scissors'){
+                if(computerMove==='rock'){
+                    result='YOU LOSE';
+                    
+                }
+                else if(computerMove==='paper'){
+                    result='YOU WIN';
+                }
+                else{
+                    result='GAME TIED';
+                    
+                }
+            }
+            if(result==='YOU WIN'){
+                score.wins+=1;
+            }
+            else if(result==='YOU LOSE'){
+                score.losses+=1;
+            }
+            else if(result==='GAME TIED'){
+                score.ties+=1;
+            }
+
+            localStorage.setItem('score',JSON.stringify(score));
+            
+            // UPDATING SCORE ON SCREEN 
+            // document.querySelector('.js-button').innerHTML=`Wins: ${score.wins}, Losses: ${score.losses}, Ties: ${score.ties}`
+
+            updateScoreElement();
+            
+            //We were displaying result inside a pop up instead of it we can show it on the screen 
+
+            document.querySelector('.js-result').innerHTML=result;
+
+            document.querySelector('.js-moves').innerHTML=`YOU ${playerMove} - ${computerMove} Computer`
+            // alert(`You picked ${playerMove},Computer picked ${computerMove},${result}
+            
+            // Wins: ${score.wins}, Losses: ${score.losses}, Ties: ${score.ties}`);
+
+        }
+    </script>
+</body>
+</html>
