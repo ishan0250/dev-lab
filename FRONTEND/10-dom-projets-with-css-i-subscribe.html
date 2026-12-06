@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .subscribe-button{
+            border: none;
+            background-color: black;
+            color: antiquewhite;
+            padding-top: 10px;
+            padding-left: 15px;
+            padding-right: 15px;
+            padding-bottom: 10px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        /* We can now style added class inthe class list */
+        .is-subscribed{
+            background-color: rgb(234, 232, 232);
+            color: black;
+        }
+    </style>
+</head>
+<body>
+    <!-- We have to css also to make it look better -->
+    <p>YouTube Subscribe Button</p>
+    <button onclick="subscribe();
+    " class="js-subscribe-button subscribe-button">SUBSCRIBE</button>
+    <!-- We can add more classes to single element using a extra space -->
+    <script>
+        // WE want that ehen we click the subscribe button it turns gray from black with sybscribed text on it
+        // To do it so we can pick html elements and put them into js they become js objects and have properties like innerHTML
+        // Now every elemnt has another property called .classList which give control over the class
+        // One solution is when we click add a class and this class will have diffrent styles
+        function subscribe(){
+            const buttonElement=document.querySelector('.js-subscribe-button');
+            if(buttonElement.innerHTML==='SUBSCRIBE'){
+                buttonElement.innerHTML='SUBSCRIBED';
+                buttonElement.classList.add('is-subscribed')
+            }
+            else{
+                buttonElement.innerHTML='SUBSCRIBE';
+                buttonElement.classList.remove('is-subscribed');
+            }
+        }
+
+    </script>
+</body>
+</html>
