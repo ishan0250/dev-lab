@@ -19,6 +19,29 @@
         myArray.splice(0,2);
         // index we want to remove and number of value wewant to remove
         console.log(myArray)
+        let i=1;
+        while(i<=8){
+            console.log(i);
+            i+=1;
+        }
+        // will keep running until the conditon is true it will print 1,2,3,4,5,5,6,7,8
+
+        for(let i=1;i<=8;i++){
+            console.log(i);
+        }
+        // standard loop- having loop varaible icrement step and conditon to stop use for loop
+        // Non-standard loop- generate randok numbers until one is atleast 0.5
+        let randomNumber=0;
+        while(randomNumber<0.5){
+            randomNumber=Math.random();
+        }
+        console.log(randomNumber);
+        
+        // Looping through array 
+        const totdoList=['make dinner','study','Gym'];
+        for(let i=0;i<totdoList.length;i++){
+            console.log(totdoList[i]);
+        }
     </script>
 </body>
 </html>
