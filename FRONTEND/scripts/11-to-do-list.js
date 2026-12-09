@@ -38,7 +38,10 @@ Click 2: addTodo() runs again
 → destroyed again.
 
 Because those const variables only live for the split-second that addTodo() is executing, you are never reassigning an existing const—you are creating a brand-new const from scratch on every click.*/
-const todoList=[];
+const todoList=['study','GYM'];
+for(let i=0){
+    
+}
 function addTodo(){
     const inputElement=document.querySelector('.js-name-input');
     const name=inputElement.value;
@@ -49,6 +52,7 @@ function addTodo(){
     inputElement.value='';// Making sure input box is empty after being added to the array
 }
 
-// Now in second small project we have to display the whole to do list each when we are clicking the button the works are being added inside the array and we have to display all array elements simply on the page and for this we will use loops 
+// Now in second small project we have to display the whole to do list each when we are clicking the button the works are being added inside the array and we have to display all array elements simply on the page and for this we will use loops because these tasks are accumulating every timewe add one
+
 
 
