@@ -42,6 +42,25 @@
         for(let i=0;i<totdoList.length;i++){
             console.log(totdoList[i]);
         }
+        // Accumulator pattern
+        
+        const nums=[1,1,2,5];
+        let sum=0;
+        for(let i=0;i<nums.length;i++){
+            sum+=nums[i];
+        }
+        console.log(sum);
+
+        // Create a copy of array where each number is doubled
+        const numsDoubled=[];
+        for(let i=0;i<nums.length;i++){
+            const num=nums[i];
+            numsDoubled.push(num*2);
+
+        }
+        console.log(numsDoubled);
+        // evrytime value of i increases the it creates a completely new num variable for that scope
+        
     </script>
 </body>
 </html>
