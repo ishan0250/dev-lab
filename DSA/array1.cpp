@@ -81,3 +81,4 @@ int removeDuplicates(vector<int>&nums){
         return i+1;
     }
 }
+// This is the end of the first lecture of the array
