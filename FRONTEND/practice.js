@@ -15,3 +15,7 @@ Math.round(((1850+750)*0.1)/100)
 (Math.round(2.8))-1//2
 (Math.round(2.2))+1//3
 // eval function converts the string into actual mathematical operation
+
+//Save the data -- arrays ,objects 
+// generate html
+//make it interactive

@@ -50,7 +50,6 @@ function addTodo(){
 // Because those const variables only live for the split-second that addTodo() is executing, you are never reassigning an existing const—you are creating a brand-new const from scratch on every click.*/
 
 
-// // Now in second small project we have to display the whole to do list each when we are clicking the button the works are being added inside the array and we have to display all array elements simply on the page and for this we will use loops because these tasks are accumulating every time we add one
-
+// 
 
 
