@@ -30,6 +30,8 @@ void reveerse(int arr[], int start, int end){
         end--;
     }
 }
+
+//brute force 
 void moveZeroestoend(vector<int>& nums){
     int n=nums.size();
     vector<int>temp;
@@ -46,9 +48,12 @@ void moveZeroestoend(vector<int>& nums){
         nums[i]=0;
     }
 }
+
+// Optimised
 void moveZeroiestoend(vector<int>&nums){
     int n=nums.size();
     int j=-1;
+    //Finding the very first zero in the array
     for(int i=0;i<n;i++){
         if(nums[i]==0){
             j=i;
@@ -62,6 +67,14 @@ void moveZeroiestoend(vector<int>&nums){
             j++;
         }
     }
+}
+int linearSearch(vector<int>&nums,int target){
+    int n=nums.size();
+    for(int i=0;i<n;i++){
+        if(nums[i]==target) return i;
+        
+    }
+    return -1;
 }
 void unionOftwosortedarrays(){
     
