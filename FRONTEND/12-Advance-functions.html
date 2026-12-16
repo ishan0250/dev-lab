@@ -7,10 +7,73 @@
 </head>
 <body>
     <script>
-        function greeting(){
-            console.log('Hello');
-        }
+        // Major feature of writing this code over using varaible is hoisting beacuse hoisting doeesnt work when we save functions in a variable
+        // function greeting(){
+        //     console.log('Hello');
+        // }
+        // greeting();
+        // // Functions are values : vallues acan be saved ina variable
+        // const function1=function greeting(){
+        //     console.log('hello2');
+        // }
+        // console.log(function1);
+        // // // function greeting(){
+        // //     console.log('hello2');
+        // // } in the console
+        // console.log(typeof function1);// function
+        // function1()// calling function using variable name
+
+        // // Anonymous function- We can just simply access this function using variable so function name is not needed
+        // const function2=function(){
+        //     console.log('Ishansh is crazzy');
+        // }
+        // function2();
         
+        // // What else can we do with values - we can save a value in a object
+        // const object1={
+        //     num:2,
+        //     // fun:function greeting(){
+        //     //     console.log('Hello broskis');
+        //     // }
+        //     fun:function{
+        //         console.log('Helloo broskis');
+            // }
+        // }
+        // object1.fun();// Method-function saved inside an object we dont even need a name for funtion 
+
+        // // WE can pass a value in a function
+        // function display(param){
+        //     console.log(param);
+        // }
+        // display('ishansh');
+
+        // // Passing a function into a function
+        // function run(param){
+        //     param();
+        // }
+        // run(function(){
+        //     console.log('Hello3');
+        // });
+
+        // SET-TIME-OUT
+        // Allows us to run a function in the furture
+        // First parameter is a function that we want to run the future and second parameter will be a time - How long to wait before running this function in miliseconds
+        setTimeout(function(){
+            console.log('timeout');
+            console.log('timeout2');
+        },3000);
+
+        // Asynchronous code- computer won't wait for the above line to finish it will set up the time and will  immediately move to the next line that's why NEXT line gets printed inthe console first and when 3 sconds are over timeout is printed
+        // Synchronous code- THe compouter waits for the above lines code to be finished before moving to next line- most of the code is synchronous unlike some features of js like setTimeout()
+        console.log('NEXT line');
+
+        // SET INTERVAL
+        setInterval(function(){
+            console.log('interval');
+        },3000);
+        // This will keeprunning this function every three seconds
+        console.log('NEXT line');
+        // Moving to rock paper scissors project
     </script>
 </body>
 </html>
