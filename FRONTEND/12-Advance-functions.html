@@ -58,22 +58,34 @@
         // SET-TIME-OUT
         // Allows us to run a function in the furture
         // First parameter is a function that we want to run the future and second parameter will be a time - How long to wait before running this function in miliseconds
-        setTimeout(function(){
-            console.log('timeout');
-            console.log('timeout2');
-        },3000);
+        // setTimeout(function(){
+        //     console.log('timeout');
+        //     console.log('timeout2');
+        // },3000);
 
         // Asynchronous code- computer won't wait for the above line to finish it will set up the time and will  immediately move to the next line that's why NEXT line gets printed inthe console first and when 3 sconds are over timeout is printed
         // Synchronous code- THe compouter waits for the above lines code to be finished before moving to next line- most of the code is synchronous unlike some features of js like setTimeout()
-        console.log('NEXT line');
+        // console.log('NEXT line');
 
         // SET INTERVAL
-        setInterval(function(){
-            console.log('interval');
-        },3000);
+        // setInterval(function(){
+        //     console.log('interval');
+        // },3000);
         // This will keeprunning this function every three seconds
-        console.log('NEXT line');
+        // console.log('NEXT line');
         // Moving to rock paper scissors project
+
+        // More features
+        // For each loop- take each elemntand  indexes of array and save in value and index parameters
+        myArray=['make dinner','watch movie','Padhai']
+        myArray.forEach(function(value,index){
+            console.log(value);
+            console.log(index)
+        })
+        // for each method is more easier to read and prefrred than for loop in case of an array
+
+        // Lets change the to-do-list using for each loop
+        
     </script>
 </body>
 </html>
