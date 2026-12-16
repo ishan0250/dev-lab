@@ -77,15 +77,53 @@
 
         // More features
         // For each loop- take each elemntand  indexes of array and save in value and index parameters
-        myArray=['make dinner','watch movie','Padhai']
-        myArray.forEach(function(value,index){
-            console.log(value);
-            console.log(index)
-        })
+        // myArray=['make dinner','watch movie','Padhai']
+        // myArray.forEach(function(value,index){
+        //     console.log(value);
+        //     console.log(index)
+        // })
         // for each method is more easier to read and prefrred than for loop in case of an array
 
         // Lets change the to-do-list using for each loop
+
+
+        // Shoeter way to write functions -arrow functions
+        const regularFunction=function(param1,param2){
+            console.log('hello');
+            return 5;
+        }
+        const arrowFunction=(param1,param2)=>{
+            console.log('hello');
+            return 5;
+        }
+        arrowFunction();
+        // Shortcuts
+        // when there is only one parameter brackets are optional
+        const oneParam=param=>{
+            console.log(param+1);
+        };
+        oneParam(7);//8
         
+        // When an arrow function has only one line
+        // const oneLine=()=>{
+        //     return 2+3;
+        // }
+        // we can
+        const oneLine=()=>2+3;
+        console.log(oneLine());
+        // lets use arrow function in for each loop
+        let myArray=['make dinner','watch movie','Padhai']
+        myArray.forEach=((value,index)=>{
+        if(value==='wash dishes'){
+            return;
+        }// will skip the current iteration and move to the next value 
+        // For break use conventional for loop
+            console.log(value);
+            console.log(index)
+        })
+        // Whilee using for each loop we should use arrow functions beacuse its easier to read 
+        // While passing a funtion into another funtion -use arrow function
+        // To convert a function into arrow dlt the function keyword and place arrow right after parenthesis
     </script>
 </body>
 </html>

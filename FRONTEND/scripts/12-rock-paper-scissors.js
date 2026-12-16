@@ -78,13 +78,21 @@ function updateScoreElement() {
 let isAutoplaying=false;
 let intervalId;
 function autoplay(){
+    // if(!isAutoplaying){
+    //     intervalId=setInterval(function(){
+    //     const playerMove=pickComputerMove();
+    //     playGame(playerMove);
+    // },1000);
+    // isAutoplaying=true;
+    // }
+    //  Wrting thsi as an arrow function
     if(!isAutoplaying){
-        intervalId=setInterval(function(){
+      intervalId=setInterval(()=>{
         const playerMove=pickComputerMove();
         playGame(playerMove);
-    },1000);
-    isAutoplaying=true;
+      },1000);
     }
+
     //Now we need to stop this interval - how - setInterval actually returns an id and this id can be used to stop the interval
     else{
         clearInterval(intervalId);
