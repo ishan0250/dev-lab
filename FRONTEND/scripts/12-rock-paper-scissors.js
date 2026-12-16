@@ -73,6 +73,25 @@ function updateScoreElement() {
   document.querySelector('.js-score')
     .innerHTML = `Wins: ${score.wins}, Losses: ${score.losses}, Ties: ${score.ties}`;
 }
+// Now we have created the autoplay function byt we have to decide when to stop- we have to keep track when its autoplaying and when its not
+
+let isAutoplaying=false;
+let intervalId;
+function autoplay(){
+    if(!isAutoplaying){
+        intervalId=setInterval(function(){
+        const playerMove=pickComputerMove();
+        playGame(playerMove);
+    },1000);
+    isAutoplaying=true;
+    }
+    //Now we need to stop this interval - how - setInterval actually returns an id and this id can be used to stop the interval
+    else{
+        clearInterval(intervalId);
+        isAutoplaying=false;
+    }
+}
+// Nowwhen its auto playing and we click the button it will stop
 
 function pickComputerMove() {
   const randomNumber = Math.random();
