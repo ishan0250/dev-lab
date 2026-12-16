@@ -15,7 +15,30 @@ if (!score) {
   };
 }
 */
+document.querySelector('.js-rock-button').addEventListener('click',()=>{
+  playGame('rock');
+});
+document.querySelector('.js-paper-button').addEventListener('click',()=>{
+  playGame('paper');
+});
+document.querySelector('.js-scissors-button').addEventListener('click',()=>{
+  playGame('scissors');
+})
+/*
+  WHY WE WRAP playGame('scissors') IN AN ARROW FUNCTION:
+  - addEventListener expects a FUNCTION REFERENCE (instructions to run later on click),
+    NOT the return value of an already-executed function.
+  - If we write: addEventListener('click', playGame('scissors')) -> the () calls playGame()
+    IMMEDIATELY when the page loads, and passes its return value (undefined) to the listener,
+    so clicking the button later does nothing.
+  - By wrapping it in () => { playGame('scissors'); }, we pass a function object that waits
+    and executes only when the user clicks.
+  - Rule of thumb:
+      * No arguments needed -> pass function name directly: .addEventListener('click', addTodo)
+      * Arguments needed    -> wrap in arrow function: .addEventListener('click', () => playGame('scissors'))
+*/
 
+// document.querySelector('.js-scissors-button').addEventListener('click',  playGame('scissors'))
 function playGame(playerMove) {
   const computerMove = pickComputerMove();
 

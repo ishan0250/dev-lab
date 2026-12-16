@@ -6,6 +6,7 @@
     <title>Adavance Functions</title>
 </head>
 <body>
+    <button class="js-button">Click</button>
     <script>
         // Major feature of writing this code over using varaible is hoisting beacuse hoisting doeesnt work when we save functions in a variable
         // function greeting(){
@@ -88,42 +89,73 @@
 
 
         // Shoeter way to write functions -arrow functions
-        const regularFunction=function(param1,param2){
-            console.log('hello');
-            return 5;
-        }
-        const arrowFunction=(param1,param2)=>{
-            console.log('hello');
-            return 5;
-        }
-        arrowFunction();
-        // Shortcuts
-        // when there is only one parameter brackets are optional
-        const oneParam=param=>{
-            console.log(param+1);
-        };
-        oneParam(7);//8
-        
-        // When an arrow function has only one line
-        // const oneLine=()=>{
-        //     return 2+3;
+        // const regularFunction=function(param1,param2){
+        //     console.log('hello');
+        //     return 5;
         // }
-        // we can
-        const oneLine=()=>2+3;
-        console.log(oneLine());
-        // lets use arrow function in for each loop
-        let myArray=['make dinner','watch movie','Padhai']
-        myArray.forEach=((value,index)=>{
-        if(value==='wash dishes'){
-            return;
-        }// will skip the current iteration and move to the next value 
-        // For break use conventional for loop
-            console.log(value);
-            console.log(index)
-        })
+        // const arrowFunction=(param1,param2)=>{
+        //     console.log('hello');
+        //     return 5;
+        // }
+        // arrowFunction();
+        // // Shortcuts
+        // // when there is only one parameter brackets are optional
+        // const oneParam=param=>{
+        //     console.log(param+1);
+        // };
+        // oneParam(7);//8
+        
+        // // When an arrow function has only one line
+        // // const oneLine=()=>{
+        // //     return 2+3;
+        // // }
+        // // we can
+        // const oneLine=()=>2+3;
+        // console.log(oneLine());
+        // // lets use arrow function in for each loop
+        // let myArray=['make dinner','watch movie','Padhai']
+        // myArray.forEach=((value,index)=>{
+        // if(value==='wash dishes'){
+        //     return;
+        // }// will skip the current iteration and move to the next value 
+        // // For break use conventional for loop
+        //     console.log(value);
+        //     console.log(index)
+        // })
         // Whilee using for each loop we should use arrow functions beacuse its easier to read 
         // While passing a funtion into another funtion -use arrow function
         // To convert a function into arrow dlt the function keyword and place arrow right after parenthesis
+
+        // Using arrow function inside the objects
+        /*const object2={
+            method:()=>{
+
+            },
+            method(){
+
+            }// This is more prefrerable
+        }
+        */
+
+        /*Improving js code using addeventlisteners*/
+        const buttonElement=document.querySelector('.js-button');
+        // Every html elemnet has addeventlistener whuch lets us run some code when we interact with element
+        buttonElement.addEventListener('click',()=>{
+            console.log('Button clicked using event listener');
+        });
+        // Lets us add mutilple eventlisners- both of these block will run at single click
+        buttonElement.addEventListener('click',()=>{
+            console.log('Button clicked using event listener-click2');
+        });
+
+        // remove eventlistener
+        const eventlistener=()=>{
+            console.log('Button clicked using event listener');
+        }
+        buttonElement.removeEventListener('click',eventlistener);
+        // Now if we click this button only click2 will run 
+
+        // Best practice is to use addeventlisteners instead of onclicks now lets change that in our todoList and rock-paper-scissors
     </script>
 </body>
 </html>
