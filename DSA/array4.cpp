@@ -61,4 +61,6 @@ int lengthofLongestsubrraywithsumK(vector<int>nums,int k){
     return maxLength;
 }
 // nums = [2, 0, 0, 3] and k = 3:At i = 0, sum = 2. Not in map $\rightarrow$ store preSummpp[2] = 0.At i = 1, sum = 2. Already in map $\rightarrow$ the 3rd if skips overwriting it, keeping index 0.At i = 2, sum = 2. Already in map $\rightarrow$ still keeps index 0.At i = 3, sum = 5, so rem = 5 - 3 = 2.Length = 3 - preSummpp[2] = 3 - 0 = 3 (subarray [0, 0, 3]).Without the 3rd if, preSummpp[2] would have been overwritten to 2, giving length 3 - 2 = 1 (just [3])—which is wrong.
-//Optimal solution
+
+
+// Mothis is the time for optimal solution
