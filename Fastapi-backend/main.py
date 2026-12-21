@@ -1,0 +1,119 @@
+# Importing fastapi
+from fastapi import FastAPI
+from fastapi.params import Body
+from pydantic import BaseModel
+#creating instance of fastapi
+
+app=FastAPI()
+
+#defining class- representing schema of our post
+class Post(BaseModel):
+    title:str
+    content:str
+
+@app.get("/")
+async def root():
+    return {"message": "Hello Ishansh- welcome to your api"}
+#These three lines of code are known as path operations or routes
+'''
+# @app.get("/") — The path operation decorator. It tells FastAPI:   "Whenever someone sends an HTTP GET request to the URL path / (the root of your server, like [http://127.0.0.1:8000/](http://127.0.0.1:8000/)), run the function right below this line." (Same idea as app.get("/", (req, res) => ...) in Express.js.)
+
+#async def root(): — The path operation function. It defines the code that runs when that URL is hit. The function name (root) can be anything descriptive (like get_posts or home)—FastAPI doesn't care about the name itself, only the decorator above it.
+
+#return {"message": "Hello World"} — The response. You return a normal Python dictionary, and FastAPI automatically converts it into JSON and sends it back to the client (browser or Postman) with a 200 OK status code.
+
+(In FastAPI terminology, the path is "/", the operation is get, and the combination is called a path operation—most other frameworks just call it a route.)
+
+2. What are Decorators (@)?
+In Python, a decorator is a wrapper that adds extra behavior to a function without modifying the function's own code. You spot it by the @ symbol placed right above a def line.
+
+What @app.get("/") actually does: Behind the scenes, it takes your root function and registers it inside app's internal routing table, linking ("GET", "/") -> root. When a request hits your server, FastAPI looks up that table and calls root().
+
+Why we use them: Without decorators, you'd have to manually write messy registration calls (like app.add_route("/", root, methods=["GET"])) after every function. Decorators keep the URL and the function that handles it glued right next to each other, which is much easier to read.
+
+Where else you'll see them: All over Python backends—defining routes (@app.post, @app.put, @app.delete), marking database/auth hooks, caching, logging, or timing functions.
+
+3. What is async?
+async marks a function as asynchronous, meaning it can pause while waiting for something slow—without freezing the entire server for everyone else.
+
+Think of a restaurant waiter (your server):
+
+Normal (def — synchronous): The waiter takes Table 1's order, walks to the kitchen, and stands there staring at the stove for 10 minutes until the food is ready before even taking Table 2's order.
+
+Async (async def — asynchronous): The waiter takes Table 1's order, hands it to the kitchen, and while the food is cooking, immediately walks over to serve Table 2 and Table 3. When Table 1's food is ready, the waiter comes back and delivers it.
+
+In a backend API, the "waiting for the kitchen" parts are I/O operations—like querying a database, calling an external LLM/API, or reading a file.
+
+Quick rule of thumb for this course:
+
+Use async def if you are calling something with await inside the function (like an async database driver or an async HTTP client).
+
+Use plain def if you are doing normal synchronous work (like standard SQLAlchemy sessions in the 2021 course). FastAPI automatically runs plain def functions in a separate threadpool so they still won't block your server.
+'''
+# This function is no diffrent than any other pyhton function and async keyword is optional here
+# @app.get("/")
+# def get_user():
+#     return {"message":"Hello Mate"}
+
+# the function name( name itself doesn't matter) should be descriptive as possible. For example
+# @app.get("/")
+# def login_user():
+#     return {"message":"Hello Mate"}
+# With this function u can perfrom any kind of logic and whatever we return here is going to be the data that gets sent back to the user
+
+#"/"- root path
+#"/login"- its just the url we want to go to
+#"/posts/liked"- the posts we have liked so its easy lets not complicate here
+
+
+# lets create a path opeartion for retrieving posts
+@app.get("/posts")
+def get_posts():
+    return{"data":"This is your post"}
+
+# now there is one thing - anytime we send  a request to our fastapi server it will go down the list of path operations and will find first match
+#Anytime you work in a browser , your browser always bsends a get method by default- request='get'method and url='/'
+# For example if i write like this
+# @app.get("/posts")
+# def get_posts():
+#     return{"data":"This is your post"}
+
+# @app.get("/")
+# async def root():
+#     return {"message": "Hello Ishansh- welcome to your api"}
+
+# And I refresh my page the bowser as alsways will send dafult get request for root url and this take me to root url and display hello Ishansh....
+
+# In post request we send data to our api server for creating things and the api server will send back the required data 
+
+# we will practice on postman 
+
+
+# Creating a simple post request
+# @app.post("/createposts")
+# def create_posts():
+#     return{"Message":"Post successfully created"}
+
+# @app.post("/createposts")
+# def create_posts(payload:dict=Body(...)):
+#     print(payload)
+#     return{"new_post":f"title {payload["title"]} content {payload["content"]}"}
+
+# we have imported body from fastapi.params what it will do its going to extract all the fields from body and basically convert into a pyhton dictioniary and store in this variable named payload.
+# - Body(...): Tells FastAPI to look inside the incoming HTTP request's body (the JSON you sent from Postman), extract all the fields, and pass them in. The ... (ellipsis) just means this body is required.
+
+
+# Why we need Schema?
+#Its a pain to get all the values from the body ,we have to extract each one individually and the client can send any arbitrary data for example to create a post i want title, content and nothing else, i dont want any extra data and on top of that data isnt getting validated what if its blank title , so we have to validate. We want the user to send data in a schema we expect. Frontend should send data according to that schema to the APi otherwise my Api server will give an error-simple
+
+# Todo that we use a library -pydantic
+# title str, content str - we will define a class above
+@app.post("/createposts")
+def create_posts(new_post:Post):
+    print(new_post)
+    print(new_post.title)
+    print(new_post.content)
+    return {"data": "new post"}
+
+# This method automatically extracted all of that data for us 
+# If i go to the postman and deelete title field it will give an value missing error 
