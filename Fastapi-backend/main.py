@@ -2,6 +2,7 @@
 from fastapi import FastAPI
 from fastapi.params import Body
 from pydantic import BaseModel
+from typing import Optional
 #creating instance of fastapi
 
 app=FastAPI()
@@ -10,6 +11,11 @@ app=FastAPI()
 class Post(BaseModel):
     title:str
     content:str
+    # creating optional properties
+    published:bool=True # If the user doesnt provide us a value we will use the default value
+    
+    #Lets create another field instead of giving it a default value if the user doesnt give us any value we set it to none
+    rating:Optional[int]=None
 
 @app.get("/")
 async def root():
@@ -110,10 +116,16 @@ def get_posts():
 # title str, content str - we will define a class above
 @app.post("/createposts")
 def create_posts(new_post:Post):
-    print(new_post)
+    print(new_post)# stores the data in pydantic model
     print(new_post.title)
     print(new_post.content)
-    return {"data": "new post"}
+    print(new_post.published)
+    print(new_post.rating)
+    # Converting pydantic model into a dictioniary
+    print(new_post.model_dump())
+    # return {"data": "new post"}
+    return {"data":new_post}
+    # Showimng data in the form of python dictioniary in postman
 
 # This method automatically extracted all of that data for us 
 # If i go to the postman and deelete title field it will give an value missing error 
