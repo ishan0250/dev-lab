@@ -18,11 +18,31 @@
         }
         .move-button{
             background-color: transparent;
-            border: 1px solid white;
+            /* To match the background color of pagee (see through) */
+            border: 3px solid white;
             width: 120px;
             height: 120px;
             border-radius:60px;
+            margin-right: 10px;
+            cursor: pointer;
         }
+        .result{
+            font-size:25px;
+            font-weight: bold;
+            margin-top: 40px;
+        }
+        .score{
+            margin-top: 30px;
+            margin-bottom: 10px;
+        }
+        .reset-score-button{
+            background-color: white;
+            padding:10px 15px;
+            font-size:15px;
+            cursor: pointer;
+            border: none;
+        }
+
     </style>
 </head>
 <body>
@@ -34,6 +54,7 @@
     }" class="move-button"><img src="images/rock-emoji.png" alt="Rock" class="move-icon"></button>
     <!-- REpalacing button with image icons -->
     
+    <!-- To make these buttons look like final design we have to give them a circular shape , dark baxkground and and white borser we ahve to add a class to style them: 'move-button'  -->
     <button title="Choose Paper" onclick="{
     const playerMove='paper';
     playGame(playerMove);
@@ -46,9 +67,16 @@
     }" class="move-button"><img src="images/scissors-emoji.png"  alt="Scissors" class="move-icon"></button>
 
 
-    <p class="js-result"></p>
-    <p class="js-moves"></p>
-    <p class="js-score"></p>
+    <p class="js-result result">You win</p>
+    <p class="js-moves">
+        <!-- You
+        <img src="images/rock-emoji.png" class="move-icon">
+        <img src="images/scissors-emoji.png" class="move-icon">
+        Computer -->
+    </p>
+    <p class="js-score score"></p>
+
+    <!-- Now what we have todo is to remove these dummy results and use js to insert original results instead of them -->
 
     <button onclick="
     score.wins=0;
@@ -148,10 +176,15 @@
           
             document.querySelector('.js-result').innerHTML=result;
 
-            document.querySelector('.js-moves').innerHTML=`YOU ${playerMove} - ${computerMove} Computer`
+            document.querySelector('.js-moves').innerHTML
+            =`You
+            <img src="images/${playerMove}-emoji.png" class="move-icon">
+            <img src="images/${computerMove}-emoji.png" class="move-icon">
+            Computer`
             
 
         }
+
     </script>
 </body>
 </html>
