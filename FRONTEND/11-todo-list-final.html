@@ -4,17 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TODO-list</title>
+    <link rel="stylesheet" href="styles/11-todo-list-final.css">
 </head>
 <body>
-    <p>To Do list</p>
+    <!-- <p>To Do list</p>
     <input type="text" placeholder="Enter Task" class="js-input-name">
-    <!-- To add a to due date we have to create another input element of type date -->
-     <input type="date" placeholder="yyyy-mm--dd">
-    <button onclick="addTodo();">ADD</button>
-    
-    <div class="js-todo-list">
-
+    < To add a to due date we have to create another input element of type date -->
+    <!-- <input type="date" placeholder="yyyy-mm--dd" class="js-input-dueDate">
+    <button onclick="addTodo();">ADD</button> --> 
+    <p>To Do list</p>
+    <div class="todo-input-grid">
+        <input type="text" placeholder="Enter Task" class="js-input-name name-input">
+        <input type="date" placeholder="yyyy-mm--dd" class="js-input-dueDate due-date-input">
+        <button onclick="addTodo();" class="add-todo-button">ADD</button>
     </div>
+    
+    <div class="js-todo-list todo-grid"></div>
 
     <script src="scripts/11-todo-list-final.js"></script>
 </body>
