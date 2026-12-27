@@ -61,6 +61,62 @@
         console.log(numsDoubled);
         // evrytime value of i increases the it creates a completely new num variable for that scope
         
+// -------------------Properties-----------------------
+        // Arrays are refrences
+        const array1=[1,2,3]// this variable only contains a refrence that points where this aray is in the memory
+        const array2=array1; // both of these varibles poin to same location
+        console.log(array1);
+        console.log(array2);
+        // same output in console
+
+        // Destructuring
+        const array3=[1,2,3]
+        const[firstValue,secondValue,thirdValue]=[4,5,6];
+        // these three variables will take up these values 4 ,5 ,6
+
+        // Continue and break
+        for(let i=0;i<=10;i++){
+            if(i===3){
+                continue;
+            }
+            // skips the current itertaion
+            console.log(i);
+            if(i===8){
+                break;
+            }
+            // break and exits  the loop
+        }
+
+        // Using whilke loop
+        let number=1;
+        while(number<=10){
+            if(number%3===0){
+                i++;
+                continue;
+                // In a while loop continue will skip the increamental step so we have to do increament in this if statement manually to avoid an infinite loop
+            }
+            console.log(number);
+            number++;
+        }
+
+        // Using loops with functions
+        const arr=[1,2,3];
+        const arrDoubled=[];
+        function doubleArray(arr){
+            for(let i=0;i<arr.length;i++){
+                const num=arr[i];
+                if(num===0){
+                    // break;
+                    return arrDoubled;
+                    // return is another way of breaking outside of the loop in a function
+                }
+                arrDoubled.push(num*2);
+            }
+        //     console.log(arrDoubled);
+            return arrDoubled;
+        }
+        console.loG(doubleArray([4,5,6]));
+
     </script>
 </body>
 </html>
