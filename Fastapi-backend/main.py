@@ -3,6 +3,7 @@ from fastapi import FastAPI
 from fastapi.params import Body
 from pydantic import BaseModel
 from typing import Optional
+from random import randrange
 #creating instance of fastapi
 
 app=FastAPI()
@@ -16,6 +17,14 @@ class Post(BaseModel):
     
     #Lets create another field instead of giving it a default value if the user doesnt give us any value we set it to none
     rating:Optional[int]=None
+
+
+# my_post=[{"title":"Title of post 1", "content":"Content of post 1",}]
+# When we save a piece of information withina database , it creates an uniwue identifier(an ID) , now here since there is no Id, However its going to create issues (so that we can uniquely refrence items in this array (to perform put,get,patch))
+
+#  Also I am going to hardcode one entry because everytime we cahnge our code , hit save and refresh its going to clear this out
+
+my_posts=[{"title":"Title of post 1", "content":"Content of post 1","id":1},{"title":"Favourite Food","content":"Aloo paratha with butter","id":2}]
 
 @app.get("/")
 async def root():
@@ -73,9 +82,9 @@ Use plain def if you are doing normal synchronous work (like standard SQLAlchemy
 
 
 # lets create a path opeartion for retrieving posts
-@app.get("/posts")
-def get_posts():
-    return{"data":"This is your post"}
+# @app.get("/posts")
+# def get_posts():
+#     return{"data":"This is your post"}
 
 # now there is one thing - anytime we send  a request to our fastapi server it will go down the list of path operations and will find first match
 #Anytime you work in a browser , your browser always bsends a get method by default- request='get'method and url='/'
@@ -114,18 +123,42 @@ def get_posts():
 
 # Todo that we use a library -pydantic
 # title str, content str - we will define a class above
-@app.post("/createposts")
-def create_posts(new_post:Post):
-    print(new_post)# stores the data in pydantic model
-    print(new_post.title)
-    print(new_post.content)
-    print(new_post.published)
-    print(new_post.rating)
-    # Converting pydantic model into a dictioniary
-    print(new_post.model_dump())
-    # return {"data": "new post"}
-    return {"data":new_post}
+# @app.post("/posts")
+# def create_posts(new_post:Post):
+#     print(new_post)# stores the data in pydantic model
+#     print(new_post.title)
+#     print(new_post.content)
+#     print(new_post.published)
+#     print(new_post.rating)
+#     # Converting pydantic model into a dictioniary
+#     print(new_post.model_dump())
+#     # return {"data": "new post"}
+#     return {"data":new_post}
     # Showimng data in the form of python dictioniary in postman
 
 # This method automatically extracted all of that data for us 
 # If i go to the postman and deelete title field it will give an value missing error 
+
+# if you look at our code ,we are not doing anyhting with data weare posting we are not actually saving the post , we are just printing it send it back to user.
+# Thts not how real application works I want to save these posts(ideally in a database- not right now but later, for now lets save it in memory by creating an array)
+
+@app.get("/posts")
+def get_posts():
+    return{"data":my_posts}
+
+# JSON also has a concept arrays so there will be no issue here 
+# Changing create_posts() path operation so that it can store new posts in my_post array
+# @app.post("/posts")
+# def create_posts(post:Post):
+#     print(post)# pydantic model
+#     print(post.model_dump()) 
+#     my_posts.append(post.model_dump())
+#     return{"data":post}
+# my_posts array is an array of dictionairy so we can simply convert new post into dixtioniary an append , however, there is an issue , we need to ahve an id for every entry (database does that), so we are not working with databases right now so we can generate a random number
+@app.post("/posts")
+def create_posts(post:Post):
+    post_dict=post.model_dump()
+    post_dict["id"]=randrange(1,10000000000)
+    my_posts.append(post_dict)
+    return{"data":post_dict}
+#sending back most newly created post including brand new id
