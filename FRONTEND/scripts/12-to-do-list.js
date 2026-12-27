@@ -8,6 +8,10 @@ const todoList = [{
 
 renderTodoList();
 
+document.querySelector('.js-add-todo-button').addEventListener('click',()=>{
+  addTodo();
+})
+
 function renderTodoList() {
   let todoListHTML = '';
 
@@ -40,10 +44,7 @@ function renderTodoList() {
     const html = `
       <div>${name}</div>
       <div>${dueDate}</div>
-      <button onclick="
-        todoList.splice(${index}, 1);
-        renderTodoList();
-      " class="delete-todo-button">Delete</button> 
+      <button class="delete-todo-button js-delete-todo-button">Delete</button> 
     `;
     todoListHTML += html;
   });
@@ -67,8 +68,23 @@ function renderTodoList() {
     }
   */
 
+  // For adding eventlistener tdelete button which we are generating everytime when we are inputing a task- so to make it work we have to add eventlistener to each and every button
   document.querySelector('.js-todo-list')
     .innerHTML = todoListHTML;
+  // So in order to add an eventLitener we have to add Html on the page first which is exactly the above line is doing 
+
+  // pRoblem2- We are going to have multiple delete button , query selector however will select only one
+  // document.querySelector('.js-delete-todo-button').addEventListener('click')
+
+  //to select all the buttons which have this class we hav to add an All
+  // It will give us a list of all buttons on the page and we will loop through using for each with two param one is obviosuly dletebuttonelement and second is index..deleteButton=list[index]
+  document.querySelectorAll('.js-delete-todo-button').forEach((deleteButton,index)=>{
+    deleteButton.addEventListener('click',()=>{
+      todoList.splice(index, 1);
+      renderTodoList();
+    })
+  });
+
 }
 
 function addTodo() {
