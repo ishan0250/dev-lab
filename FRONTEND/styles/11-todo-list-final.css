@@ -1,0 +1,40 @@
+body{
+    font-family: Arial, Helvetica, sans-serif;    
+}
+
+/* We're using CSS Grid for the final To-Do list because it lets you lock both the input row and every task row into the exact same 3 vertical columns—something normal <p> tags or Flexbox can't do as cleanly without extra width hacks. */
+/* We are using grid   */
+.todo-grid,.todo-input-grid{
+    display: grid;
+    grid-template-columns:200px 150px 100px;
+    column-gap: 10px;
+    row-gap: 10px;
+    /* Row gap only works when there are more than two rows so to overcopme this heere we have to add a margin at bottom of input grid */
+    /* The button was matching the input size before adding align items   */
+    align-items: center;
+
+}
+.todo-input-grid{
+    margin-bottom: 10px;
+    align-items: stretch;
+    /* We have to make this stretch verically so that button mathces the input size again*/
+}
+.name-input,.due-date-input{
+    font-size: 15px;
+    padding: 8px;
+}
+.add-todo-button{
+    background-color: green;
+    color: white;
+    border: none;
+    font-size: 15px;
+    cursor: pointer;
+}
+.delete-todo-button{
+    background-color: darkred;
+    color: white;
+    border: none;
+    font-size: 15px;
+    cursor: pointer;
+    padding:10px 0px ;
+}
