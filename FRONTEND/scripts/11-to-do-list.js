@@ -7,7 +7,7 @@ function addTodo(){
     const task=inputElement.value
     todoList.push(task);
     console.log(todoList);
-    // We also want after clicking the add button the value we enetered gets disappred from input box right now its right there and to add another value we have delete it
+    // We also want after clicking the add button the value we enetered gets disappred from input box right, now its right there and to add another value we have delete it
     inputElement.value='';
 }
 
