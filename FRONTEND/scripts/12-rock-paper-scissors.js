@@ -24,6 +24,23 @@ document.querySelector('.js-paper-button').addEventListener('click',()=>{
 document.querySelector('.js-scissors-button').addEventListener('click',()=>{
   playGame('scissors');
 })
+/* Now its time use eventlisteners as onkeydown if type r-> playermove is rock,
+s-> scissors,
+p-> paper */
+
+document.body.addEventListener('keydown',(event)=>{
+    console.log(event.key);
+    if(event.key===r){
+      playGame('rock');
+    }
+    else if(event.key===s){
+      playGame('scissors');
+    }
+    else if (event.key === 'p') {
+    playGame('paper');
+  }
+
+});
 /*
   WHY WE WRAP playGame('scissors') IN AN ARROW FUNCTION:
   - addEventListener expects a FUNCTION REFERENCE (instructions to run later on click),
@@ -100,6 +117,10 @@ function updateScoreElement() {
 
 let isAutoplaying=false;
 let intervalId;
+
+// const autoplay()=>{
+
+// }
 function autoplay(){
     // if(!isAutoplaying){
     //     intervalId=setInterval(function(){
@@ -122,7 +143,7 @@ function autoplay(){
         isAutoplaying=false;
     }
 }
-// Nowwhen its auto playing and we click the button it will stop
+// Now when its auto playing and we click the button it will stop
 
 function pickComputerMove() {
   const randomNumber = Math.random();
