@@ -13,7 +13,8 @@
         //     console.log('Hello');
         // }
         // greeting();
-        // // Functions are values : vallues acan be saved ina variable
+        
+        // // Functions are values : values acan be saved ina variable
         // const function1=function greeting(){
         //     console.log('hello2');
         // }
@@ -77,7 +78,7 @@
         // Moving to rock paper scissors project
 
         // More features
-        // For each loop- take each elemntand  indexes of array and save in value and index parameters
+        // For each loop- take each element and  indexes of array and save in value and index parameters
         // myArray=['make dinner','watch movie','Padhai']
         // myArray.forEach(function(value,index){
         //     console.log(value);
@@ -113,6 +114,9 @@
         // const oneLine=()=>2+3;
         // console.log(oneLine());
         // // lets use arrow function in for each loop
+
+
+
         // let myArray=['make dinner','watch movie','Padhai']
         // myArray.forEach=((value,index)=>{
         // if(value==='wash dishes'){
@@ -122,6 +126,8 @@
         //     console.log(value);
         //     console.log(index)
         // })
+
+
         // Whilee using for each loop we should use arrow functions beacuse its easier to read 
         // While passing a funtion into another funtion -use arrow function
         // To convert a function into arrow dlt the function keyword and place arrow right after parenthesis
@@ -133,16 +139,16 @@
             },
             method(){
 
-            }// This is more prefrerable
+            }// This shorthand method is more prefrerable
         }
         */
 
         /*Improving js code using addeventlisteners*/
         const buttonElement=document.querySelector('.js-button');
         // Every html elemnet has addeventlistener whuch lets us run some code when we interact with element
-        buttonElement.addEventListener('click',()=>{
-            console.log('Button clicked using event listener');
-        });
+        // buttonElement.addEventListener('click',()=>{
+        //     console.log('Button clicked using event listener');
+        // });
         // Lets us add mutilple eventlisners- both of these block will run at single click
         buttonElement.addEventListener('click',()=>{
             console.log('Button clicked using event listener-click2');
@@ -152,7 +158,12 @@
         const eventlistener=()=>{
             console.log('Button clicked using event listener');
         }
+        buttonElement.addEventListener('click',eventlistener);
+        // Adding and removing an eventListener
         buttonElement.removeEventListener('click',eventlistener);
+        // first parameter in removing is event itsself which is click and secod is the funtion we want ot remove for that we have to store that function in a variable and then pass
+
+
         // Now if we click this button only click2 will run 
 
         // Best practice is to use addeventlisteners instead of onclicks now lets change that in our todoList and rock-paper-scissors
